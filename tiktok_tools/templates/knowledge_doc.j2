@@ -1,0 +1,57 @@
+---
+title: "{{ summary.title }}"
+source: "{{ video_info.source_url }}"
+author: "{{ video_info.author }}"
+date_processed: "{{ now.strftime('%Y-%m-%d %H:%M:%S') }}"
+category: "{{ summary.category }}"
+tags: [{% for tag in summary.tags %}"{{ tag }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+original_duration: {{ video_info.duration }}
+language: "{{ transcript.language }}"
+---
+
+# {{ summary.title }}
+
+> **来源**: [{{ video_info.title or '抖音视频' }}]({{ video_info.source_url }})
+> **作者**: {{ video_info.author }}
+> **时长**: {{ video_info.duration // 60 }}m {{ video_info.duration % 60 }}s
+> **处理时间**: {{ now.strftime('%Y-%m-%d %H:%M') }}
+> **分类**: {{ summary.category }}
+
+---
+
+## 📝 内容总结
+
+{{ summary.summary }}
+
+---
+
+## 🔑 关键要点
+
+{% for point in summary.key_points %}
+- {{ point }}
+{% endfor %}
+
+---
+
+## 💡 可执行洞察
+
+{% for insight in summary.actionable_insights %}
+- {{ insight }}
+{% endfor %}
+
+---
+
+## 📜 完整转录
+
+<details>
+<summary>点击展开完整转录文本（{{ transcript.segments|length }} 个片段，约 {{ transcript.full_text|length }} 字符）</summary>
+
+{% for segment in transcript.segments %}
+**[{{ '%02d:%02d' | format(segment.start // 60 | int, segment.start % 60 | int) }}]** {{ segment.text }}
+{% endfor %}
+
+</details>
+
+---
+
+*由 tiktok_tools 于 {{ now.strftime('%Y-%m-%d %H:%M:%S') }} 自动生成*

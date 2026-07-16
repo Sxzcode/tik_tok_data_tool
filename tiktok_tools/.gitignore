@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Configuration with secrets
+config.yaml
+
+# Working directories
+work/
+downloads/
+knowledge_base/
+
+# Browser data & binaries (Playwright)
+browser_data/
+browsers/
+bin/
+
+# Cache (Whisper models, pip, etc.)
+cache/
+
+# Cookies (contain login tokens)
+cookies*.txt
+
+# Media files (downloaded/recorded videos)
+*.mp4
+*.wav
+*.webm
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

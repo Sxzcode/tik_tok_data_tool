@@ -1,0 +1,42 @@
+# ============================================================
+# 抖音视频 → 知识文档 个人Agent工具 - 配置文件示例
+# ============================================================
+# 复制此文件为 config.yaml 并修改配置
+
+# --- Whisper 语音转文字 ---
+whisper:
+  model_size: "medium"          # tiny | base | small | medium | large-v3
+  device: "cpu"                 # "cpu" | "cuda"
+  compute_type: "int8"          # "int8" | "int8_float16" | "float16" | "auto"
+  language: null                # null = 自动检测 | "zh" | "en"
+  beam_size: 5
+  vad_filter: true              # 语音活动检测，跳过静音
+  cache_dir: "D:/agent_tools/tiktok_tools/cache/whisper"  # 模型下载缓存目录
+
+# --- DeepSeek API (OpenAI 兼容) ---
+deepseek:
+  api_key: "sk-c8c8a36e5df547b48f1fa303c9494967"   # 或直接填写: "sk-xxxx"
+  base_url: "https://api.deepseek.com/v1"
+  model: "deepseek-chat"
+  max_tokens: 4096
+  temperature: 0.3
+  request_timeout: 120          # 请求超时（秒）
+
+# --- 知识库输出 ---
+knowledge_base:
+  path: "D:/knowledge_base"     # 知识库根目录（可改为你的 Obsidian/Notion 目录）
+  subdir_format: "{category}/{date:%Y-%m-%d}"
+  filename_format: "{title}.md"
+
+# --- 流水线行为 ---
+pipeline:
+  work_dir: "D:/agent_tools/tiktok_tools/work"  # 临时工作目录
+  keep_video: false             # 保留下载的视频
+  keep_audio: false             # 保留提取的音频
+  max_retries: 3                # 网络重试次数
+  transcript_max_chars: 12000   # 发送给 LLM 的最大字符数
+
+# --- 日志 ---
+logging:
+  level: "INFO"                 # DEBUG | INFO | WARNING | ERROR
+  file: null                    # null = 控制台输出, 或指定文件路径
